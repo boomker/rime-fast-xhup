@@ -136,7 +136,7 @@ engine:
 
 # 语法模型
 grammar:
-  language: zh-hans-t-essay-bgw       # 可选 wanxiang-lts-zh-hans, 需自行下载
+  language: zh-hans-t-essay-bgw           # 可选 zh-hans-t-essay-bgw , 需自行下载
   collocation_max_length: 4           # 命中的最长词组
   collocation_min_length: 3           # 命中的最短词组, 搭配词频健全的词库时候应当最小值设为3避开2字高频词
   # rear_penalty: -12                 # 默认-18 对词组中后续词语的位置施加的惩罚值. 数值越小出现的概率 越低, 防止句子结构不自然
