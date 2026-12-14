@@ -5,7 +5,7 @@
 schema:
   schema_id: flyhe_fast
   name: 飞鹤快码
-  version: 2026.09.03
+  version: 2026.12.10
   author:
     - boomker
   description: |
@@ -26,7 +26,8 @@ switches:
     states: [通用, 增廣]
     reset: 1
   - name: cand_priority
-    states: [词组优先, 单字优先]
+    states: [单字优先, 词组优先]
+    reset: 1
 
 # 输入引擎
 engine:

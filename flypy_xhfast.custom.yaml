@@ -29,10 +29,18 @@ patch:
     - name: emoji
       states: [🈚️, 😄]
       reset: 1
-    - name: prediction  # 仅用于移动端
+    - name: prediction
       states: [休想, 联想]
+      reset: 1
+    - options: [general_scene, chat_scene, office_scene, programming_scene]
+      states:
+        - 联想场景 → 通用
+        - 联想场景 → 聊天
+        - 联想场景 → 办公
+        - 联想场景 → 编程
     - name: cand_priority
-      states: [词组优先, 单字优先]
+      states: [单字优先, 词组优先]
+      reset: 1
     - name: charset
       states: [通用字集, 增廣字集]
       reset: 1
@@ -316,19 +324,5 @@ patch:
     # 时间前缀: 凌晨, 早上, 上午, 中午, 下午, 夜晚, 午夜
     enable_time_prefix: true          # 是否开启时间前缀(默认开启, 可在触发词末尾添加单引号'临时关闭)
 
-  predictor:                          # 候选字词联想预测
-    trigger: 'ee'                     # 手动触发弹出预测候选菜单
-    cancel_key: "'"                   # 额外用于关闭预测菜单按键
-    max_iterations: 1                 # 联想预测的最多次数, 默认值为 0, 表示不限制
-    min_candidates: 2                 # 联想预测的候选项最少个数(不足时, 读fallback_db)
-    max_candidates: 5                 # 联想预测的候选项最多个数
-    max_context_commits: 2            # 联想预测的最多上下文个数
-    garbage_expire_days: 90           # 默认0, 永不清理
-    db: predict.userdb                # librime-predict-leveldb 数据库
-    fallback_db: predict.db           # librime-predict 数据库
-    rule_db: predict_rule.db          # 触发预测的规则数据库
-    user_rule_priority: auto
-    predict_trigger_rules:
-      calendar_data: calendar.yaml    # 加载日历数据（节气/节假日）
-      rules:
-        - custom_predict_rules.yaml   # 从用户目录加载规则文件
+  predictor:
+    __include: prediction:/predictor

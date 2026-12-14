@@ -1,12 +1,16 @@
-# custom_calendar.yaml
+# calendar.yaml
 # 自定义日历数据文件，放置于 Rime 用户目录下。
-# 在 predict_trigger_rules 中通过以下方式引用：
+# 在共享预测配置中通过以下方式引用：
 #
-#   predict_trigger_rules:
-#     - calendar_data: custom_calendar.yaml
+#   predictor:
+#     predict_trigger_rules:
+#       calendar_data: calendar.yaml
 #
-# solar_terms: 节气数据，key 为 "MM-DD"，value 为节气名
+# solar_terms: 节气数据，key 可为 "MM-DD" 或 "YYYY-MM-DD"，年度日期优先
 # holidays:    节假日数据，key 为 "YYYY-MM-DD"，value 为标签列表
+# recurring_holidays: 每年固定公历日期，key 为 "MM-DD"，value 为标签列表
+# 沿用现有年度数据，未逐日核对；固定月日节气表不保证每年准确。
+# “今天是”自动给出当天星期、节气和节日名，无需为每个名字编写规则。
 
 solar_terms:
   "02-04": 立春

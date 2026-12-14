@@ -225,7 +225,7 @@ function T.func(input, seg, env)
     end
 
     -- 四码时, 按下`Control+s`, 单字优先; `ab/xy?`, 单字过滤
-    local cand_priority_state = context:get_option("cand_priority")
+    local cand_priority_state = not context:get_option("cand_priority")
     if (input_code:match("^%l%l%l%l?$") and cand_priority_state) or (input_code:match("^%l%l/%l%l?$")) then
         local entry_matched_tbl = {}
         local yin_code = input:sub(1, 2)

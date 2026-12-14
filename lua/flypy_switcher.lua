@@ -72,21 +72,21 @@ function T.init(env)
             if name == "charset" then
                 local charset_state = ctx:get_option("charset")
                 if charset_state then
-                    env:Config_set("switches/@7/reset", 1)
+                    env:Config_set("switches/@8/reset", 1)
                 else
-                    env:Config_set("switches/@7/reset", 0)
+                    env:Config_set("switches/@8/reset", 0)
                 end
             elseif name == "preedit_format" then
                 if ctx:get_option(name) then
                     if (not env.preedit_format) or (env.preedit_format.size <= 1) and (ctx:get_property("preedit_format_state") ~= "0") then
                         env:Config_set("translator/preedit_format", env:Config_get("preedit_pinyin_rules"))
-                        env:Config_set("switches/@9/reset", 1)
+                        env:Config_set("switches/@10/reset", 1)
                         ctx:set_property("preedit_format_state", "1")
                     end
                 else
                     if env.preedit_format and (env.preedit_format.size > 1) and (ctx:get_property("preedit_format_state") ~= "1") then
                         env:Config_set("translator/preedit_format", "")
-                        env:Config_set("switches/@9/reset", 0)
+                        env:Config_set("switches/@10/reset", 0)
                         ctx:set_property("preedit_format_state", "0")
                     end
                 end
@@ -192,11 +192,11 @@ function P.func(key, env)
             local preedit_format_state = context:get_option("preedit_format")
             if (not preedit_format_state) or (not env.preedit_format) then
                 context:set_option("preedit_format", true)
-                env:Config_set("switches/@9/reset", 1)
+                env:Config_set("switches/@10/reset", 1)
                 env:Config_set("translator/preedit_format", env:Config_get("preedit_pinyin_rules"))
             else
                 context:set_option("preedit_format", false)
-                env:Config_set("switches/@9/reset", 0)
+                env:Config_set("switches/@10/reset", 0)
                 env:Config_set("translator/preedit_format", "")
             end
         elseif cand_text == "切换候选序号样式" then
@@ -281,26 +281,26 @@ function P.func(key, env)
         elseif cand_text == "开关单字优先功能" then
             local cand_priority_state = context:get_option("cand_priority")
             local switch_to_val = not cand_priority_state
-            local cand_priority_val = env:Config_get("switches/@6/reset")
+            local cand_priority_val = env:Config_get("switches/@7/reset")
             if cand_priority_val then
                 local cand_priority_setval = (cand_priority_val > 0) and 0 or 1
-                env:Config_set("switches/@6/reset", cand_priority_setval)
+                env:Config_set("switches/@7/reset", cand_priority_setval)
             end
             context:set_option("cand_priority", switch_to_val)
         elseif cand_text == "切换大小字集启用" then
             local charset_state = context:get_option("charset")
             local switch_to_val = not charset_state
-            local charset_val = env:Config_get("switches/@7/reset")
+            local charset_val = env:Config_get("switches/@8/reset")
             local charset_setval = (charset_val > 0) and 0 or 1
             context:set_option("charset", switch_to_val)
-            env:Config_set("switches/@7/reset", charset_setval)
+            env:Config_set("switches/@8/reset", charset_setval)
         elseif cand_text == "开关字集码区提示" then
             local charset_hint_state = context:get_option("charset_hint")
             local switch_to_val = not charset_hint_state
-            local charset_hint_val = env:Config_get("switches/@8/reset")
+            local charset_hint_val = env:Config_get("switches/@9/reset")
             if charset_hint_val then
                 local charset_hint_setval = (charset_hint_val > 0) and 0 or 1
-                env:Config_set("switches/@8/reset", charset_hint_setval)
+                env:Config_set("switches/@9/reset", charset_hint_setval)
             end
             context:set_option("charset_hint", switch_to_val)
         elseif cand_text == "开关中英词条空格" then
