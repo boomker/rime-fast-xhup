@@ -1,0 +1,61 @@
+# 飞鹤快码、飞鹤快拼共用的原生可学习预测配置。
+# 各方案通过 prediction:/predictor 引用；修改后重新部署。
+---
+config_version: "2026-12-09"
+
+predictor:
+  db: predict.db                    # librime-predict 数据库
+  max_iterations: 1                 # 联想预测的最多次数, 默认值为 0, 表示不限制
+  max_candidates: 5                 # 联想预测的候选项最多个数
+
+  # 以下配置为增强版预测插件专属:
+  # .userdb 启用学习、规则、场景和日历；predict.db 仅作为静态回退。
+  # db: predict.userdb
+  # fallback_db: predict.db
+  # rule_db: predict_rule.db
+  # trigger: "ee"
+  # cancel_key: "'"
+  # # 0：不限制连续预测轮数 / 候选总数；菜单仍按方案的 page_size 分页。
+  # max_iterations: 0
+  # max_candidates: 0
+  # min_candidates: 3
+  # max_context_commits: 2
+  # # 相邻提交超过 10 秒不再关联；0 或负值禁用时间限制。
+  # max_commit_interval_seconds: 10
+  # # 近期学习提升窗口，单位秒；不是学习记录的保留期。
+  # recent_learning_seconds: 7200
+  # user_rule_priority: auto
+  # # 删除标记默认永久保留；正数表示导出时清理超期删除标记的天数。
+  # garbage_expire_days: 0
+
+  # scene_detection:
+  #   enabled: true
+  #   inherit_defaults: true
+  #   # 应用匹配 > 手动开关 > 通用；keywords 可选启用历史关键词推断。
+  #   fallback: general
+  #   client_apps:
+  #     chat: [telegram, wechat, qq]
+  #     office: [lark]
+  #     programming: [codex]
+  #   options:
+  #     general: general_scene
+  #     chat: chat_scene
+  #     office: office_scene
+  #     programming: programming_scene
+  #   priority: [programming, office, chat, general]
+  #   # 以下两项只在 fallback: keywords 时使用。
+  #   history_commits: 6
+  #   ascii_heuristic: true
+  #   # 保留内置关键词；某场景填列表即替换该场景的关键词，[] 则禁用。
+  #   keywords: {}
+
+  # predict_trigger_rules:
+  #   enable_builtin_rules: true
+  #   enable_calendar_prediction: true
+  #   inherit_calendar: true
+  #   calendar_data: calendar.yaml
+  #   rules:
+  #     - custom_predict_rules.yaml
+
+# 中英混合文本的大小写、边界空格匹配，以及原生提交历史、候选去重、
+# 删除/重新学习和双快照同步均自动启用，无需额外开关或预测 Lua。

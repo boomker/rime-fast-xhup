@@ -39,7 +39,7 @@ patch:
     - name: charset_hint
       states: [隐藏码区, 显示码区]
     - name: preedit_format
-      states: [双拼显示, 全拼显示]
+      states: [双拼格码, 全拼格码]
       reset: 0  # 切换后重置为默认状态
     - options: [comment_off, mask_hint, tone_hint]
       states:
@@ -54,11 +54,15 @@ patch:
     segmentors/+:
     translators/+:
     filters/+:
-  'engine/processors/@before 0': predictor
-  'engine/translators/@before 0': predict_translator
+  'engine/processors/@before 0':
+    name: predictor
+    when: prediction                  # 仅开启“联想”时运行
+  'engine/translators/@before 0':
+    name: predict_translator
+    when: prediction
   'engine/processors/@after 0': lua_processor@*keybinder
   # 注释下行, 以取消中英混合候选词自动添加的空格
-  'engine/filters/@before last': lua_filter@*word_append_space*filter
+  # 'engine/filters/@before last': lua_filter@*word_append_space*filter
   # 注释下行, 以取消中英混合输出上屏时自动添加的前导空格
   # 'engine/processors/@after 1': lua_processor@*word_append_space*processor
 
@@ -309,19 +313,4 @@ patch:
     enable_time_prefix: true          # 是否开启时间前缀(默认开启, 可在触发词末尾添加单引号'临时关闭)
 
   predictor:                          # 候选字词联想预测
-    # trigger: 'ee'                     # 手动触发弹出预测候选菜单
-    # cancel_key: "'"                   # 额外用于关闭预测菜单按键
-    db: predict.db                    # librime-predict 数据库
-    max_iterations: 1                 # 联想预测的最多次数, 默认值为 0, 表示不限制
-    max_candidates: 5                 # 联想预测的候选项最多个数
-    # min_candidates: 2                 # 联想预测的候选项最少个数(不足时, 读fallback_db)
-    # max_context_commits: 2            # 联想预测的最多上下文个数
-    # garbage_expire_days: 90           # 默认0, 永不清理
-    # db: predict.userdb                # librime-predict-leveldb 数据库
-    # fallback_db: predict.db           # librime-predict 数据库
-    # rule_db: predict_rule.db          # 触发预测的规则数据库
-    # user_rule_priority: auto
-    # predict_trigger_rules:
-    #   calendar_data: calendar.yaml    # 加载日历数据（节气/节假日）
-    #   rules:
-    #     - custom_predict_rules.yaml   # 从用户目录加载规则文件
+    __include: prediction:/predictor
